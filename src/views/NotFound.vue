@@ -1,5 +1,5 @@
 <template>
-  <h1>Page not found</h1>
-  <p>There is nothing at this address.</p>
-  <RouterLink to="/">Back to fighters</RouterLink>
+  <h1>{{ $t('notFound.title') }}</h1>
+  <p>{{ $t('notFound.text') }}</p>
+  <RouterLink to="/">{{ $t('notFound.back') }}</RouterLink>
 </template>
