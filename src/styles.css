@@ -1,0 +1,53 @@
+:root {
+  --bg: #f7f5f0;
+  --surface: #fff;
+  --text: #22252b;
+  --border: #dcd7cc;
+  --accent: #b84300;
+
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header .brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.page {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
