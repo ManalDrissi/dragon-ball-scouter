@@ -5,7 +5,7 @@ defineProps<{ fighter: Fighter }>()
 </script>
 
 <template>
-  <article class="fighter-tile">
+  <RouterLink :to="{ name: 'fighter', params: { id: fighter.id } }" class="fighter-tile">
     <div class="fighter-image">
       <span class="fighter-ki">
         <span aria-hidden="true">🔥</span>
@@ -16,12 +16,14 @@ defineProps<{ fighter: Fighter }>()
     </div>
     <h2>{{ fighter.name }}</h2>
     <p>{{ $t(`races.${fighter.race}`, fighter.race) }}</p>
-  </article>
+  </RouterLink>
 </template>
 
 <style scoped>
 .fighter-tile {
   overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -46,16 +48,30 @@ defineProps<{ fighter: Fighter }>()
 }
 
 .fighter-image {
+  position: relative;
   padding: 0.5rem;
   text-align: center;
-  background: radial-gradient(circle 4rem, #ffc56e 98%, transparent);
 }
 
-.fighter-tile:hover .fighter-image {
-  background: radial-gradient(circle 4.5rem, #ff9d2e 98%, transparent);
+.fighter-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 8rem;
+  height: 8rem;
+  margin: auto;
+  background: #ffc56e;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.fighter-tile:hover .fighter-image::before {
+  background: #ff9d2e;
+  transform: scale(1.12);
 }
 
 .fighter-image img {
+  position: relative;
   display: block;
   width: 100%;
   height: 12rem;
@@ -64,6 +80,7 @@ defineProps<{ fighter: Fighter }>()
 }
 
 .fighter-ki {
+  position: relative;
   display: inline-block;
   padding: 0.25rem 0.75rem;
   font-size: 0.8rem;

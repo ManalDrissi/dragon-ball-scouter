@@ -17,6 +17,17 @@ const fr: typeof en = {
     allRaces: 'Toutes les races',
     empty: 'Aucun combattant trouvé.',
   },
+  detail: {
+    back: 'Retour aux combattants',
+    loading: 'Chargement du combattant...',
+    error: "Le combattant n'a pas pu être chargé.",
+    notFound: "Ce combattant n'existe pas",
+    maxKi: 'Ki maximum',
+    planet: 'Planète',
+    description: 'Description',
+    spanish: 'Texte original en espagnol',
+    transformations: 'Transformations',
+  },
   races: {
     Saiyan: 'Saiyan',
     Human: 'Humain',

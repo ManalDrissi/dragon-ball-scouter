@@ -15,6 +15,17 @@ export default {
     allRaces: 'All races',
     empty: 'No fighters found.',
   },
+  detail: {
+    back: 'Back to fighters',
+    loading: 'Loading fighter...',
+    error: 'The fighter could not be loaded.',
+    notFound: 'This fighter does not exist',
+    maxKi: 'Max ki',
+    planet: 'Planet',
+    description: 'Description',
+    spanish: 'Original text in Spanish',
+    transformations: 'Transformations',
+  },
   races: {
     Saiyan: 'Saiyan',
     Human: 'Human',
