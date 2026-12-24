@@ -19,23 +19,24 @@ import { locales, setLocale } from '@/i18n'
 <style scoped>
 .language-switch {
   display: flex;
-  gap: 0.25rem;
 }
 
 .language-switch button {
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem;
   font: inherit;
   font-size: 0.875rem;
   color: var(--text);
   background: none;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  border: none;
   cursor: pointer;
 }
 
+.language-switch button:hover {
+  color: var(--accent);
+}
+
 .language-switch button[aria-pressed="true"] {
-  color: var(--surface);
-  background: var(--accent);
-  border-color: var(--accent);
+  font-weight: 700;
+  color: var(--accent);
 }
 </style>
