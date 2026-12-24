@@ -2,8 +2,15 @@
 import { computed, ref, watch } from 'vue'
 import { getFighter } from '@/api/client'
 import type { FighterDetails, Transformation } from '@/api/types'
+import SquadForm from '@/components/SquadForm.vue'
+import { SQUAD_SIZE, useSquadStore } from '@/stores/squad'
 
 const props = defineProps<{ id: number }>()
+
+const squad = useSquadStore()
+const inSquad = computed(() => squad.has(props.id))
+const squadFull = computed(() => squad.members.length >= SQUAD_SIZE)
+const squadFormOpen = ref(false)
 
 const fighter = ref<FighterDetails | null>(null)
 const transformation = ref<Transformation | null>(null)
@@ -67,6 +74,17 @@ watch(() => props.id, load, { immediate: true })
           </div>
         </dl>
 
+        <button
+          type="button"
+          class="add"
+          :disabled="inSquad || squadFull"
+          @click="squadFormOpen = true"
+        >
+          <template v-if="inSquad">{{ $t('detail.inSquad') }}</template>
+          <template v-else-if="squadFull">{{ $t('detail.squadFull') }}</template>
+          <template v-else>{{ $t('detail.addToSquad') }}</template>
+        </button>
+
         <template v-if="fighter.transformations.length > 0">
           <h2>{{ $t('detail.transformations') }}</h2>
           <div class="forms">
@@ -92,6 +110,8 @@ watch(() => props.id, load, { immediate: true })
     <h2>{{ $t('detail.description') }}</h2>
     <p class="note">{{ $t('detail.spanish') }}</p>
     <p lang="es">{{ fighter.description }}</p>
+
+    <SquadForm v-if="squadFormOpen" :fighter="fighter" @close="squadFormOpen = false" />
   </template>
 </template>
 
@@ -187,6 +207,24 @@ watch(() => props.id, load, { immediate: true })
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
+}
+
+.add {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+.add:disabled {
+  color: var(--text);
+  background: var(--border);
+  cursor: default;
 }
 
 .forms {

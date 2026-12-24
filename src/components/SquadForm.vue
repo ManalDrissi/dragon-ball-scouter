@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import type { Fighter } from '@/api/types'
 import { useFightersStore } from '@/stores/fighters'
 import { useSquadStore } from '@/stores/squad'
 import {
@@ -9,11 +10,12 @@ import {
   maxPowerLevel,
 } from '@/utils/validate'
 
+const props = defineProps<{ fighter?: Fighter }>()
 const emit = defineEmits<{ close: [] }>()
 
 const fighters = useFightersStore()
 const squad = useSquadStore()
-fighters.load()
+if (!props.fighter) fighters.load()
 
 const dialog = ref<HTMLDialogElement>()
 onMounted(() => dialog.value?.showModal())
@@ -24,7 +26,9 @@ const powerLevel = ref<number | ''>('')
 const submitted = ref(false)
 
 const available = computed(() => fighters.fighters.filter((fighter) => !squad.has(fighter.id)))
-const selected = computed(() => available.value.find((item) => item.id === fighterId.value))
+const selected = computed(
+  () => props.fighter ?? available.value.find((item) => item.id === fighterId.value),
+)
 const max = computed(() =>
   selected.value ? maxPowerLevel(selected.value.maxKi) : HIGHEST_POWER_LEVEL,
 )
@@ -48,21 +52,25 @@ function submit() {
 
 <template>
   <dialog ref="dialog" aria-labelledby="squad-form-title" @close="emit('close')">
-    <h2 id="squad-form-title">{{ $t('squad.add') }}</h2>
+    <h2 id="squad-form-title">
+      {{ fighter ? $t('squad.addNamed', { name: fighter.name }) : $t('squad.add') }}
+    </h2>
 
-    <p v-if="fighters.loading">{{ $t('fighters.loading') }}</p>
-    <div v-else-if="fighters.failed" role="alert">
-      <p>{{ $t('fighters.error') }}</p>
-      <button type="button" @click="fighters.load()">{{ $t('fighters.retry') }}</button>
-    </div>
+    <template v-if="!fighter">
+      <p v-if="fighters.loading">{{ $t('fighters.loading') }}</p>
+      <div v-else-if="fighters.failed" role="alert">
+        <p>{{ $t('fighters.error') }}</p>
+        <button type="button" @click="fighters.load()">{{ $t('fighters.retry') }}</button>
+      </div>
+    </template>
 
     <form novalidate @submit.prevent="submit">
-      <label>
+      <label v-if="!fighter">
         {{ $t('squad.fighter') }}
         <select v-model="fighterId" :aria-invalid="submitted && fighterId === ''">
           <option value="" disabled>{{ $t('squad.choose') }}</option>
-          <option v-for="fighter in available" :key="fighter.id" :value="fighter.id">
-            {{ fighter.name }}
+          <option v-for="item in available" :key="item.id" :value="item.id">
+            {{ item.name }}
           </option>
         </select>
         <span v-if="submitted && fighterId === ''" class="error">{{ $t('squad.choose') }}</span>
