@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
+import { SQUAD_SIZE, useSquadStore } from '@/stores/squad'
+
+const squad = useSquadStore()
 </script>
 
 <template>
@@ -11,6 +14,9 @@ import LanguageSwitch from '@/components/LanguageSwitch.vue'
         :class="{ active: $route.name === 'fighters' || $route.name === 'fighter' }"
       >
         {{ $t('nav.fighters') }}
+      </RouterLink>
+      <RouterLink to="/squad" active-class="active">
+        {{ $t('nav.squad') }} {{ squad.members.length }}/{{ SQUAD_SIZE }}
       </RouterLink>
     </nav>
     <LanguageSwitch />

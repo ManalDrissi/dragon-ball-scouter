@@ -3,6 +3,7 @@ import type en from './en'
 const fr: typeof en = {
   nav: {
     fighters: 'Combattants',
+    squad: 'Équipe',
     language: 'Langue',
   },
   fighters: {
@@ -27,6 +28,11 @@ const fr: typeof en = {
     description: 'Description',
     spanish: 'Texte original en espagnol',
     transformations: 'Transformations',
+  },
+  squad: {
+    title: 'Mon équipe',
+    fighters: 'combattants',
+    empty: 'Vide',
   },
   races: {
     Saiyan: 'Saiyan',

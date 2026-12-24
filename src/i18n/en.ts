@@ -1,6 +1,7 @@
 export default {
   nav: {
     fighters: 'Fighters',
+    squad: 'Squad',
     language: 'Language',
   },
   fighters: {
@@ -25,6 +26,11 @@ export default {
     description: 'Description',
     spanish: 'Original text in Spanish',
     transformations: 'Transformations',
+  },
+  squad: {
+    title: 'My squad',
+    fighters: 'fighters',
+    empty: 'Empty',
   },
   races: {
     Saiyan: 'Saiyan',
