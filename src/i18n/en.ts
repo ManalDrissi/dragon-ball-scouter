@@ -45,7 +45,7 @@ export default {
     powerLevel: 'Power level',
     powerLevelError: 'Enter a whole number from 1 to {max}.',
     cancel: 'Cancel',
-    submit: 'Add to squad',
+    submit: 'Add',
   },
   races: {
     Saiyan: 'Saiyan',

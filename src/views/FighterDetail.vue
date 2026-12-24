@@ -146,6 +146,13 @@ watch(() => props.id, load, { immediate: true })
   transition: 0.3s;
 }
 
+@media (max-width: 22rem) {
+  .picture::before {
+    width: 12rem;
+    height: 12rem;
+  }
+}
+
 .picture img {
   position: relative;
   display: block;

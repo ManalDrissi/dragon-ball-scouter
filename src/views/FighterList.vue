@@ -136,6 +136,11 @@ const filteredFighters = computed(() => {
 }
 
 @media (max-width: 40rem) {
+  .page-title h1 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
   .filters,
   .filters input,
   .filters select {
@@ -147,5 +152,11 @@ const filteredFighters = computed(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: 1rem;
+}
+
+@media (max-width: 30rem) {
+  .fighter-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
