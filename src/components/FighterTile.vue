@@ -1,22 +1,76 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type { Fighter } from '@/api/types'
 
-const props = defineProps<{ fighter: Fighter }>()
-
-const raceClass = computed(() => 'race-' + props.fighter.race.toLowerCase().replaceAll(' ', '-'))
+defineProps<{ fighter: Fighter }>()
 </script>
 
 <template>
   <article class="fighter-tile">
-    <div class="fighter-image" :class="raceClass">
+    <div class="fighter-image">
       <span class="fighter-ki">
+        <span aria-hidden="true">🔥</span>
         {{ $t('fighters.ki') }}
         {{ fighter.ki === 'unknown' ? $t('fighters.unknown') : fighter.ki }}
       </span>
       <img :src="fighter.image" :alt="fighter.name" loading="lazy" />
     </div>
     <h2>{{ fighter.name }}</h2>
-    <p>{{ fighter.race }}</p>
+    <p>{{ $t(`races.${fighter.race}`, fighter.race) }}</p>
   </article>
 </template>
+
+<style scoped>
+.fighter-tile {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.fighter-tile:hover {
+  cursor: pointer;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.fighter-tile h2 {
+  margin: 0.75rem 0.75rem 0;
+  font-size: 1rem;
+}
+
+.fighter-tile p {
+  margin: 0 0.75rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.fighter-image {
+  padding: 0.5rem;
+  text-align: center;
+  background: radial-gradient(circle 4rem, #ffc56e 98%, transparent);
+}
+
+.fighter-tile:hover .fighter-image {
+  background: radial-gradient(circle 4.5rem, #ff9d2e 98%, transparent);
+}
+
+.fighter-image img {
+  display: block;
+  width: 100%;
+  height: 12rem;
+  margin-top: 0.5rem;
+  object-fit: contain;
+}
+
+.fighter-ki {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+</style>

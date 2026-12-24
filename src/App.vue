@@ -14,3 +14,26 @@ import LanguageSwitch from '@/components/LanguageSwitch.vue'
     <RouterView />
   </main>
 </template>
+
+<style scoped>
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header .brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-right: auto;
+}
+</style>
