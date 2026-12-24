@@ -53,7 +53,7 @@ const filteredFighters = computed(() => {
         :placeholder="$t('fighters.search')"
         :aria-label="$t('fighters.search')"
       />
-      <select v-model="race" :aria-label="$t('fighters.race')">
+      <select v-model="race" :class="{ selected: race }" :aria-label="$t('fighters.race')">
         <option value="">{{ $t('fighters.allRaces') }}</option>
         <option v-for="item in races" :key="item.name" :value="item.name">{{ item.label }}</option>
       </select>
@@ -98,12 +98,49 @@ const filteredFighters = computed(() => {
 
 .filters input,
 .filters select {
-  padding: 0.5rem 0.75rem;
+  height: 2.75rem;
   font: inherit;
   color: var(--text);
-  background: var(--surface);
+  background-color: var(--surface);
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 2rem;
+  appearance: none;
+}
+
+.filters input {
+  width: 14rem;
+  padding: 0 1rem 0 2.5rem;
+  background-image: url('@/assets/search.svg');
+  background-position: left 0.875rem center;
+}
+
+.filters select {
+  padding: 0 2.5rem 0 1rem;
+  background-image: url('@/assets/arrow-down.svg');
+  background-position: right 0.875rem center;
+  cursor: pointer;
+}
+
+.filters input:hover,
+.filters select:hover,
+.filters .selected {
+  border-color: var(--accent);
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--accent);
+  outline: 3px solid #ffc56e;
+}
+
+@media (max-width: 40rem) {
+  .filters,
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
 }
 
 .fighter-grid {
