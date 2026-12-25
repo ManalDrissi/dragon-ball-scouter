@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fighter-card demo</title>
+    <script type="module" src="/fighter-card.js"></script>
+    <style>
+      fighter-card {
+        margin: 0 8px 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>A page without Vue</h1>
+    <p>Click a fighter. The last card is in French.</p>
+
+    <fighter-card fighter-id="1"></fighter-card>
+    <fighter-card fighter-id="2"></fighter-card>
+    <fighter-card fighter-id="3" lang="fr"></fighter-card>
+
+    <p id="result" role="status">No fighter selected</p>
+
+    <script>
+      const result = document.querySelector('#result')
+
+      document.querySelectorAll('fighter-card').forEach((card) => {
+        card.addEventListener('selected', (event) => {
+          const [fighter] = event.detail
+          result.textContent = `Selected: ${fighter.name}`
+        })
+      })
+    </script>
+  </body>
+</html>
